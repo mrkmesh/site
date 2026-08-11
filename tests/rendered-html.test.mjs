@@ -24,6 +24,9 @@ test("renders the MRK landing page", async () => {
   assert.match(html, /传输与结算分离/);
   assert.match(html, /1,000,000,000/);
   assert.match(html, /运行 Relay Node/);
+  assert.match(html, /mrk node bootstrap --peer seed\.mrkc\.cc/);
+  assert.match(html, /WARMING_UP/);
+  assert.match(html, /\/meerkat-logo\.png/);
   assert.match(html, /\/explorer/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|signin-with-chatgpt/i);
 });

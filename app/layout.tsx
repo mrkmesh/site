@@ -30,8 +30,9 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/meerkat-logo.png",
+    shortcut: "/meerkat-logo.png",
+    apple: "/meerkat-logo.png",
   },
 };
 

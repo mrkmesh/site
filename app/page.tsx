@@ -9,7 +9,7 @@ const principles = [
   {
     index: "02",
     title: "任何人都能运行",
-    body: "无需身份审批，也无需预先持有 MRK。公开一个合格的 WSS 端点，即可加入网络。",
+    body: "无需身份审批，也无需预先持有 MRK。非 Genesis Node 从独立验证的检查点 Bootstrap 后注册。",
   },
   {
     index: "03",
@@ -24,9 +24,11 @@ const principles = [
 ] as const;
 
 const nodeSteps = [
-  ["注册", "发布 WSS 端点、Relay 身份与价格。"],
-  ["在线", "通过公开可达性验证，为私网转发流量。"],
-  ["获得", "按合格在线时长与真实服务结算 MRK。"],
+  ["初始化", "选择 LITE 或 FULL 存储模式，启动本地常驻守护进程。"],
+  ["锚定信任", "从独立可信渠道取得检查点高度与完整 State Root。"],
+  ["Bootstrap", "通过主网 Seed 下载终局检查点，本地核对后原子安装。"],
+  ["注册与预热", "签署 RegisterNode，发布 WSS 端点并完成固定考察期。"],
+  ["进入 ACTIVE", "通过公开 Probe 并持续 Catch-up，才开始累计合格在线时长。"],
 ] as const;
 
 export default function Home() {
@@ -34,11 +36,7 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="MRK 首页">
-          <span className="brand-mark" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
+          <img className="brand-mascot" src="/meerkat-logo.png" alt="" width="48" height="48" />
           <span>MRK</span>
         </a>
 
@@ -48,7 +46,7 @@ export default function Home() {
           <a href="#nodes">节点</a>
         </nav>
 
-        <a className="header-link" href="#explorer">
+        <a className="header-link" href="https://seed.mrkc.cc/explorer" target="_blank" rel="noreferrer">
           Explorer <Arrow />
         </a>
       </header>
@@ -197,12 +195,13 @@ export default function Home() {
       <section className="nodes section-shell" id="nodes">
         <div className="nodes-intro">
           <p className="section-index light">04 — 节点</p>
-          <h2>把你的服务器，<br />变成网络的一部分。</h2>
+          <h2>先验证网络，<br />再成为网络的一部分。</h2>
           <p>
-            一个公网地址、一个 WSS 端点、一个节点身份。
-            不需要准入许可，也不要求启动质押。
+            非 Genesis Node 不能从空状态直接上线。先启动守护进程，
+            再以独立可信的检查点锚定主网；注册后经历 WARMING_UP，
+            通过公开 Probe 才进入 ACTIVE。
           </p>
-          <a className="button button-light" href="#node-start">查看启动路径 <span aria-hidden="true">↓</span></a>
+          <a className="button button-light" href="#node-start">查看生命周期 <span aria-hidden="true">↓</span></a>
         </div>
         <div className="node-path" id="node-start">
           {nodeSteps.map(([title, body], index) => (
@@ -213,9 +212,13 @@ export default function Home() {
           ))}
           <div className="terminal" aria-label="节点命令示例">
             <div className="terminal-bar"><i /><i /><i /><span>MRK CLI</span></div>
-            <code><b>$</b> mrk node init --ledger-id mrk-devnet-1</code>
-            <code><b>$</b> mrk node run</code>
-            <code className="success"><b>●</b> relay active · waiting for peers</code>
+            <code><b>$</b> mrk node init --lite</code>
+            <code><b>$</b> mrk node run --listen 0.0.0.0:8787</code>
+            <code><b>$</b> mrk node bootstrap --peer seed.mrkc.cc</code>
+            <code className="command-detail">--checkpoint-height &lt;trusted-height&gt; \</code>
+            <code className="command-detail">--checkpoint-root state_&lt;64-lowercase-hex&gt;</code>
+            <code><b>$</b> mrk node join --endpoint relay.example.com</code>
+            <code className="success"><b>●</b> warming up · waiting for finalized probes</code>
           </div>
         </div>
       </section>
@@ -233,13 +236,15 @@ export default function Home() {
           <div className="explorer-tags">
             <span>Blocks</span><span>Checkpoints</span><span>Nodes</span><span>Governance</span>
           </div>
-          <p className="mono-path">/explorer</p>
+          <a className="mono-path" href="https://seed.mrkc.cc/explorer" target="_blank" rel="noreferrer">
+            seed.mrkc.cc/explorer <Arrow />
+          </a>
         </div>
       </section>
 
       <footer className="footer section-shell">
         <div className="footer-brand">
-          <span className="brand-mark brand-mark-light" aria-hidden="true"><i /><i /><i /></span>
+          <img className="brand-mascot footer-mascot" src="/meerkat-logo.png" alt="" width="64" height="64" />
           <strong>MRK</strong>
         </div>
         <p>Open relay infrastructure<br />for private networks.</p>
